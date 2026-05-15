@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="STYLE.css">
+</head>
+
+<body>
+    <h1  ></h1>
+
+<div id="container">
+    <h1>TO DO LIST</h1>
+    <h2>MAKE YOUR OWN NOTES</h2>
+
+    <input id="iid" placeholder="Enter task">
+    <button onclick="add()">ADD</button>
+
+    <ul id="one">
+        <li>
+            Sample Task
+            <button onclick="delitem(event)">DELETE</button>
+        </li>
+    </ul>
+</div>
+<script>
+    var ul = document.getElementById("one")
+    var input = document.getElementById("iid")
+
+    function add(){
+        var a = document.createElement("li")
+        a.innerHTML = input.value + "<button onclick='delitem(event)'>DELETE</button>"
+        ul.append(a)
+    }
+
+    function delitem(event){
+        event.target.parentElement.remove()
+    }
+</script>
+
+</body>
+</html>
